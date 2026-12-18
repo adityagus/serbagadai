@@ -8,7 +8,7 @@
     <div class="container">
         <span class="section-badge">SIAPA KAMI</span>
         <h1 class="subhero-title">{{ !empty($page->general_title) ? $page->general_title : 'Tentang Gadai Mulia' }}</h1>
-        <p class="subhero-subtitle">{{ !empty($page->general_sub_header) ? $page->general_sub_header : 'Perusahaan pergadaian swasta resmi yang terdaftar, berizin, dan diawasi langsung oleh Otoritas Jasa Keuangan (OJK).' }}</p>
+        <p class="subhero-subtitle">{{ !empty($page->general_sub_header) ? $page->general_sub_header : 'Perusahaan pergadaian swasta yang berizin dan diawasi langsung oleh Otoritas Jasa Keuangan (OJK).' }}</p>
     </div>
 </section>
 
@@ -23,26 +23,38 @@
                         {!! $page->general_content !!}
                     </div>
                 @else
-                    <p class="section-text text-justify">Serba Gadai didirikan pada bulan Agustus 2018 dengan komitmen menjadi solusi dana cepat bagi masyarakat khusus layanan gadai barang elektronik (Smartphone, Laptop, Kamera, TV, & Gadget). Dalam perjalanannya, Serba Gadai senantiasa mematuhi regulasi keuangan yang ketat di bawah pengawasan OJK demi menjaga kenyamanan dan kepercayaan para nasabah.</p>
+                    <p class="section-text text-justify">Gadai Mulia mempunyai komitmen menjadi solusi dana cepat bagi masyarakat khusus layanan gadai barang elektronik (Smartphone, Laptop, Kamera, TV, & Gadget). Dalam perjalanannya, Gadai Mulia senantiasa mematuhi regulasi keuangan yang ketat di bawah pengawasan OJK demi menjaga kenyamanan dan kepercayaan para nasabah.</p>
                 @endif
 
                 <div class="license-list">
                     <div class="license-item">
-                        <span class="license-bullet">🛡️</span>
+                        <span class="license-bullet" style="color: #0f766e;" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                            </svg>
+                        </span>
                         <div>
                             <strong>Wilayah DKI Jakarta</strong>
                             <p class="license-desc-text">Surat Keputusan OJK KEP-10/NB.1/2022 tertanggal 11 Februari 2022.</p>
                         </div>
                     </div>
                     <div class="license-item">
-                        <span class="license-bullet">🛡️</span>
+                        <span class="license-bullet" style="color: #0f766e;" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                            </svg>
+                        </span>
                         <div>
                             <strong>Wilayah Jawa Barat</strong>
                             <p class="license-desc-text">Surat Keputusan OJK KEP-337/PL.02/2025 tertanggal 18 November 2025.</p>
                         </div>
                     </div>
                     <div class="license-item">
-                        <span class="license-bullet">🛡️</span>
+                        <span class="license-bullet" style="color: #0f766e;" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                            </svg>
+                        </span>
                         <div>
                             <strong>Wilayah Kepulauan Riau</strong>
                             <p class="license-desc-text">Surat Keputusan OJK KEP-158/NB.1/2020 tertanggal 24 November 2020.</p>
@@ -71,7 +83,7 @@
                         @else
                             <ul class="about-misi-list">
                                 <li>Menghadirkan pelayanan pergadaian yang mudah, cepat, dan transparan bagi semua kalangan.</li>
-                                <li>Menjamin keamanan barang jaminan nasabah dengan sistem proteksi asuransi terpercaya.</li>
+                                <li>Menjamin keamanan barang jaminan nasabah dengan sistem proteksi asuransi.</li>
                                 <li>Mendukung kemajuan UMKM lokal melalui penyediaan akses permodalan yang adil dan sewa modal rendah.</li>
                             </ul>
                         @endif

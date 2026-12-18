@@ -26,6 +26,7 @@ class CreateConfig extends Migration
             $table->string('instagram')->nullable();
             $table->string('twitter')->nullable();
             $table->string('whatsapp')->nullable();
+            $table->string('whatsappChat')->nullable();
             $table->text('about')->nullable();
             $table->text('aboutDetail')->nullable();
             $table->text('faq')->nullable();

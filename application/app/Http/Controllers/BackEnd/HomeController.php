@@ -43,6 +43,7 @@ class HomeController extends BackEndController
         if(empty($content->why_us)) $content->why_us = [];
         if(empty($content->product_sliders)) $content->product_sliders = [];
         if(empty($content->testimony_sliders)) $content->testimony_sliders = [];
+        if(empty($content->benefits)) $content->benefits = [];
         return view('backend.pages.home.index',$data);
     }
 
@@ -557,5 +558,136 @@ class HomeController extends BackEndController
         }else{
             return Response::json(array('status'=>false,'message'=>'Data testimoni Gagal hapus, coba lagi'));
         }
+    }
+
+    public function benefitSave(Request $request)
+    {
+        $validate_rule = Pages::HOME_BENEFIT_VALIDATION;
+        $validation = Validator::make($request->all(), $validate_rule);
+
+        if ($validation->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Periksa Data Kembali!',
+                'error' => $validation->errors(),
+            ]);
+        }
+
+        $home = Pages::where('types', Constant::PAGES_TYPES_HOME)->first();
+        if (empty($home)) {
+            $home = new Pages();
+            $home->types = Constant::PAGES_TYPES_HOME;
+        }
+
+        $content = !empty($home->content) ? json_decode($home->content) : new \stdClass();
+        if (!is_object($content)) {
+            $content = new \stdClass();
+        }
+
+        foreach ($validate_rule as $key => $value) {
+            $content->$key = $request->post($key);
+        }
+
+        $home->content = json_encode($content);
+
+        if ($home->save()) {
+            return Response::json(['status' => true, 'message' => 'Header keuntungan berhasil disimpan']);
+        }
+
+        return Response::json(['status' => false, 'message' => 'Data gagal disimpan, coba lagi']);
+    }
+
+    public function benefitItemSave(Request $request)
+    {
+        $id = (int) $request->id;
+        $validate_rule = [
+            'title' . $id => 'required|max:80',
+            'description' . $id => 'required',
+            'icon' . $id => 'required',
+            'color' . $id => 'required',
+            'priority' . $id => 'required|integer|min:1',
+        ];
+
+        $validation = Validator::make($request->all(), $validate_rule);
+
+        if ($validation->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Periksa Data Kembali!',
+                'error' => $validation->errors(),
+            ]);
+        }
+
+        $home = Pages::where('types', Constant::PAGES_TYPES_HOME)->first();
+        if (empty($home)) {
+            $home = new Pages();
+            $home->types = Constant::PAGES_TYPES_HOME;
+        }
+
+        $content = !empty($home->content) ? json_decode($home->content) : new \stdClass();
+        if (!is_object($content)) {
+            $content = new \stdClass();
+        }
+
+        $benefits = !empty($content->benefits) && is_array($content->benefits) ? $content->benefits : [];
+
+        $item = (object) [
+            'title' => $request->post('title' . $id),
+            'description' => $request->post('description' . $id),
+            'icon' => $request->post('icon' . $id),
+            'color' => $request->post('color' . $id),
+            'priority' => (int) $request->post('priority' . $id),
+        ];
+
+        if ($id === 0) {
+            $benefits[] = $item;
+        } else {
+            $index = $id - 1;
+            if (!isset($benefits[$index])) {
+                return Response::json(['status' => false, 'message' => 'Data keuntungan tidak ditemukan']);
+            }
+            $benefits[$index] = $item;
+        }
+
+        usort($benefits, function ($a, $b) {
+            $pa = (int) ($a->priority ?? 0);
+            $pb = (int) ($b->priority ?? 0);
+            return $pa <=> $pb;
+        });
+
+        $content->benefits = $benefits;
+        $home->content = json_encode($content);
+
+        if ($home->save()) {
+            return Response::json(['status' => true, 'message' => 'Data keuntungan berhasil disimpan']);
+        }
+
+        return Response::json(['status' => false, 'message' => 'Data keuntungan gagal disimpan, coba lagi']);
+    }
+
+    public function benefitItemDelete(Request $request)
+    {
+        $home = Pages::where('types', Constant::PAGES_TYPES_HOME)->first();
+        if (empty($home)) {
+            return Response::json(['status' => false, 'message' => 'Data tidak ditemukan']);
+        }
+
+        $content = json_decode($home->content);
+        $index = (int) $request->id - 1;
+        $benefits = !empty($content->benefits) && is_array($content->benefits) ? $content->benefits : [];
+
+        if (!isset($benefits[$index])) {
+            return Response::json(['status' => false, 'message' => 'Data keuntungan tidak ditemukan']);
+        }
+
+        array_splice($benefits, $index, 1);
+        $content->benefits = $benefits;
+        $home->content = json_encode($content);
+
+        if ($home->save()) {
+            return Response::json(['status' => true, 'message' => 'Data keuntungan berhasil dihapus']);
+        }
+
+        return Response::json(['status' => false, 'message' => 'Data keuntungan gagal dihapus, coba lagi']);
     }
 }

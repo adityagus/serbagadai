@@ -42,7 +42,7 @@
                     </a></li>
                 <li class="nav-item {{ @$sidebar === 'outlet' ? 'active' : '' }} "><a
                         href="{{ route('admin.outlet') }}" class="nav-link nav-toggle"> <i
-                            class="fa fa-location-arrow"></i> <span class="title">Outlet</span> <span
+                            class="fa fa-location-arrow"></i> <span class="title">Cabang</span> <span
                             class="arrow {{ @$sidebar === 'outlet' ? '' : 'hidden' }}"></span>
                     </a></li>
                 <li class="nav-item {{ @$sidebar === 'article' ? 'active' : '' }} "><a
@@ -54,6 +54,11 @@
                         href="{{ route('admin.contact') }}" class="nav-link nav-toggle"> <i class="fa fa-envelope"></i>
                         <span class="title">Kontak Kami</span> <span
                             class="arrow {{ @$sidebar === 'contact' ? '' : 'hidden' }}"></span>
+                    </a></li>
+                <li class="nav-item {{ @$sidebar === 'utm' ? 'active' : '' }} "><a
+                        href="{{ route('admin.utm') }}" class="nav-link nav-toggle"> <i
+                            class="fa fa-link"></i> <span class="title">UTM Tracking</span> <span
+                            class="arrow {{ @$sidebar === 'utm' ? '' : 'hidden' }}"></span>
                     </a></li>
                 <li class="nav-item {{ in_array(@$sidebar, $setting) ? 'active' : '' }}">
                     <a href="javascript" class="nav-link nav-toggle"> <i class="fa fa-gears"></i> <span

@@ -57,6 +57,10 @@
                                 </li>
 
                                 <li class="nav-item p-b-10">
+                                    <a class="nav-link" data-toggle="tab" href="#benefit" role="tab">Keuntungan</a>
+                                </li>
+
+                                <li class="nav-item p-b-10">
                                     <a class="nav-link" data-toggle="tab" href="#testimony" role="tab">Testimony</a>
                                 </li>
                             </ul>
@@ -88,6 +92,13 @@
                                 <div class="tab-pane fade" id="why-us" role="tabpanel">
                                     <div class="row">
                                         @include('backend.pages.home.part.why-us')
+                                    </div>
+                                </div>
+
+                                <!-- - -->
+                                <div class="tab-pane fade" id="benefit" role="tabpanel">
+                                    <div class="row">
+                                        @include('backend.pages.home.part.benefit')
                                     </div>
                                 </div>
 

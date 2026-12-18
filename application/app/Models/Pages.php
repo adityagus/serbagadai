@@ -37,6 +37,11 @@ class Pages extends Model
         'testimony_action' => 'nullable',
     ];
 
+    const HOME_BENEFIT_VALIDATION = [
+        'benefit_title' => 'required',
+        'benefit_sub_title' => 'required',
+    ];
+
     const ABOUT_GENERAL_VALIDATION = [
         'general_title' => 'required',
         'general_sub_header' => 'required',

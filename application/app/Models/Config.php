@@ -22,6 +22,9 @@ class Config extends Model
         'facebook',
         'instagram',
         'whatsapp',
+        'whatsappchat',
+        'whatsapp_simulasi_elektronik',
+        'whatsapp_simulasi_emas',
     ];
 
     const FORM_FIELD = [
@@ -32,6 +35,7 @@ class Config extends Model
         'instagram' => 'text',
         'twitter' => 'text',
         'whatsapp' => 'text',
+        'whatsappchat' => 'textarea',
         'address' => 'textarea',
         'about' => 'textarea',
         'logo' => 'image',
@@ -47,6 +51,7 @@ class Config extends Model
         'instagram' => 'Instagram Link',
         'twitter' => 'Twitter Link',
         'whatsapp' => 'Whatsapp Admin',
+        'whatsappchat' => 'Whatsapp Chat',
         'address' => 'Alamat Kantor',
         'about' => 'Deskripsi singkat (Footer)',
         'logo' => 'Logo Header',
@@ -54,7 +59,7 @@ class Config extends Model
         'icon' => 'Fav Icon Website',
     ];
 
-    const FORM_HELP_LIST = ['whatsapp','logo','logoSecond','icon'];
+    const FORM_HELP_LIST = ['whatsapp', 'logo', 'logoSecond', 'icon'];
 
     const FORM_LABEL_HELP = [
         'whatsapp' => 'Gunakan Nomor dengan Kode Negara (62)',
@@ -100,7 +105,7 @@ class Config extends Model
         'content2' => 'Konten Section 2',
     ];
 
-    const ABOUT_LABEL_LIST = ['banner','image1','image2'];
+    const ABOUT_LABEL_LIST = ['banner', 'image1', 'image2'];
 
     const ABOUT_LABEL_HELP = [
         'banner' => 'Format File(PNG,JPG),Ukuran Max(100kb), Ukuran Gambar (1920 x 239)',

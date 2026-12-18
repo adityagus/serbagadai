@@ -12,7 +12,7 @@
             Level: <strong>{{ \App\Util\Constant::CAREER_CATEGORY_LIST[$career->category] ?? $career->category }}</strong>
             &nbsp;•&nbsp; Tipe: <strong>{{ \App\Util\Constant::CAREER_TYPES_LIST[$career->types] ?? $career->types }}</strong>
             @if(!empty($location))
-                &nbsp;•&nbsp; 📍 <strong>{{ $location }}</strong>
+                &nbsp;•&nbsp; Lokasi: <strong>{{ $location }}</strong>
             @endif
         </p>
     </div>

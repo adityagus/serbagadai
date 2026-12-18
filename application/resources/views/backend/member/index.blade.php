@@ -12,7 +12,7 @@
         <div class="page-bar">
             <ul class="page-breadcrumb">
                 <li><a href="{{route('admin.dashboard')}}">Dashboard</a> <i class="fa fa-circle"></i></li>
-                <li><span>Pelanggan</span></li>
+                <li><span>Nasabah</span></li>
             </ul>
         </div>
 
@@ -22,7 +22,7 @@
                     <div class="portlet-title">
                         <div class="caption">
                             <i class="icon-share font-dark"></i> <span
-                                class="caption-subject font-dark bold uppercase">Daftar Pelanggan</span>
+                                class="caption-subject font-dark bold uppercase">Daftar Nasabah</span>
                         </div>
                     </div>
                     <div class="portlet-body">

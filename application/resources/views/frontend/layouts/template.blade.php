@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() ?: 'id' }}">
 <head>
-    <meta name="google-site-verification" content="rOf6HHPxB8aYPysF3E1Hjyzijxk53xWGB-UY79Y-vJM" />
+    {{-- <meta name="google-site-verification" content="rOf6HHPxB8aYPysF3E1Hjyzijxk53xWGB-UY79Y-vJM" /> --}}
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQJ6LKFGJZ"></script>
+    {{-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQJ6LKFGJZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-BQJ6LKFGJZ');
-    </script>
+    </script> --}}
 
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -18,8 +18,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ @$CONF->title ?? 'Serba Gadai' }} — @yield('pageTitle', 'Solusi Gadai Elektronik Cepat, Aman & Terpercaya')</title>
-    <meta name="description" content="Serba Gadai memberikan solusi finansial cepat, aman, dan terpercaya dengan jaminan barang elektronik (Smartphone, Laptop, Kamera, TV, & Gadget) resmi di bawah pengawasan OJK.">
+    <title>{{ @$CONF->title ?? 'Serba Gadai' }} — @yield('pageTitle', 'Solusi Gadai Elektronik Cepat dan Aman')</title>
+    <meta name="description" content="Serba Gadai memberikan solusi finansial cepat dan aman dengan jaminan barang elektronik (Smartphone, Laptop, Kamera, TV, & Gadget) di bawah pengawasan OJK.">
 
     <!-- Favicons -->
     <link href="{{ !empty($CONF->icon) ? url('storage/'.$CONF->icon) : url('serbamulia/assets/logo.png') }}" rel="icon">

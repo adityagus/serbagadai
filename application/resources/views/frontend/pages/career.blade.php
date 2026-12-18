@@ -40,15 +40,15 @@
                 <div class="culture-card">
                     <h4>Budaya Kerja Kami:</h4>
                     <div class="culture-row">
-                        <strong>INTEGRITAS</strong>
+                        <strong>BERDAYA</strong>
                         <p>Senantiasa bersikap jujur dan profesional terhadap nasabah dan perusahaan.</p>
                     </div>
                     <div class="culture-row">
-                        <strong>INOVATIF</strong>
+                        <strong>BERKEMBANG</strong>
                         <p>Beradaptasi cepat terhadap tren pasar dan teknologi finansial.</p>
                     </div>
                     <div class="culture-row">
-                        <strong>KOLABORATIF</strong>
+                        <strong>BERKELANJUTAN</strong>
                         <p>Saling mendukung satu sama lain untuk mencapai target bersama.</p>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                 <div class="job-header">
                     <div>
                         <h3 class="job-title career_title"></h3>
-                        <span class="job-location">Level: <strong class="career_category"></strong> <span class="career_loc_wrap">• 📍 <span class="career_location"></span></span></span>
+                        <span class="job-location">Level: <strong class="career_category"></strong> <span class="career_loc_wrap">• Lokasi: <span class="career_location"></span></span></span>
                     </div>
                     <span class="job-tag career_types"></span>
                 </div>
@@ -118,7 +118,7 @@
         </div>
 
         <!-- Drop CV Call to Action -->
-        <div class="service-detail-card" style="margin-top: 72px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, var(--bg-secondary) 100%); border-color: rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+        <div class="service-detail-card" style="margin-top: 72px; background: var(--bg-secondary); border-color: rgba(255, 110, 43, 0.25); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
             <div style="max-width: 720px;">
                 <span class="gold-text-badge">TALENT POOL</span>
                 <h3 style="font-family: var(--font-heading); font-size: 24px; font-weight: 800; margin-bottom: 8px;">{{ !empty($page->general_drop_cv) ? $page->general_drop_cv : 'Belum menemukan posisi yang cocok? Kirimkan CV terbaik Anda kepada kami!' }}</h3>

@@ -1,6 +1,6 @@
 @extends('backend.layouts.template')
 
-@section('pageTitle','Outlet')
+@section('pageTitle','Cabang')
 
 @push('customCss')
     <link href="{{url('backend/assets/global/datatables/datatables.min.css')}}" rel="stylesheet" type="text/css" />
@@ -12,7 +12,7 @@
         <div class="page-bar">
             <ul class="page-breadcrumb">
                 <li><a href="{{route('admin.dashboard')}}">Dashboard</a> <i class="fa fa-circle"></i></li>
-                <li><span>Outlet</span></li>
+                <li><span>Cabang</span></li>
             </ul>
         </div>
 
@@ -22,7 +22,7 @@
                     <div class="portlet-title">
                         <div class="caption">
                             <i class="icon-share font-dark"></i> <span
-                                class="caption-subject font-dark bold uppercase">List Outlet</span>
+                                class="caption-subject font-dark bold uppercase">List Cabang</span>
                         </div>
                     </div>
                     <div class="portlet-body">

@@ -1,7 +1,7 @@
 <div class="portlet blue-madison box">
     <div class="portlet-title">
         <div class="caption">
-            <span class="caption-subject bold uppercase">Pelanggan</span>
+            <span class="caption-subject bold uppercase">Nasabah</span>
         </div>
     </div>
 

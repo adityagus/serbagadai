@@ -15,7 +15,7 @@
             $cmsBranches[] = [
                 'id' => (int) $outlet->id,
                 'name' => $outlet->name,
-                'city' => @$outlet->province->name ?: 'Cabang Resmi',
+                'city' => @$outlet->province->name ?: 'Cabang',
                 'address' => $outlet->address,
                 'phone' => $defaultPhone,
                 'whatsapp' => $waNumber,
@@ -25,54 +25,9 @@
                 'operationalHours' => !empty($outlet->operational_hours) ? $outlet->operational_hours : '',
                 'lat' => $lat,
                 'lng' => $lng,
-                'tags' => ['Cabang Resmi OJK', 'Gadai Elektronik'],
+                'tags' => ['Cabang', 'Gadai Elektronik'],
             ];
         }
-    } else {
-        $cmsBranches = [
-            [
-                'id' => 1,
-                'name' => 'Kantor Pusat Kelapa Gading',
-                'city' => 'DKI Jakarta',
-                'address' => 'Kirana Three Office Tower, Lt. 15, Jl. Boulevard Raya No.1, Kelapa Gading, Jakarta Utara 14240',
-                'phone' => $defaultPhone,
-                'whatsapp' => $waNumber,
-                'openHour' => '08:30',
-                'closeHour' => '20.30',
-                'days' => 'Senin - Sabtu',
-                'lat' => -6.1675,
-                'lng' => 106.9003,
-                'tags' => ['Kantor Pusat', 'Gadai Elektronik'],
-            ],
-            [
-                'id' => 2,
-                'name' => 'Cabang Bandung Dago',
-                'city' => 'Jawa Barat',
-                'address' => 'Jl. Ir. H. Juanda No.102, Dago, Kecamatan Coblong, Kota Bandung, Jawa Barat 40132',
-                'phone' => $defaultPhone,
-                'whatsapp' => $waNumber,
-                'openHour' => '08:30',
-                'closeHour' => '20.30',
-                'days' => 'Senin - Sabtu',
-                'lat' => -6.8856,
-                'lng' => 107.6136,
-                'tags' => ['Cabang Resmi OJK', 'Gadai Elektronik'],
-            ],
-            [
-                'id' => 3,
-                'name' => 'Cabang Batam Center',
-                'city' => 'Kepulauan Riau',
-                'address' => 'Ruko Rafflesia Blok C No. 5, Jl. Engku Putri, Batam Center, Kota Batam, Kepulauan Riau 29461',
-                'phone' => $defaultPhone,
-                'whatsapp' => $waNumber,
-                'openHour' => '08:30',
-                'closeHour' => '20.30',
-                'days' => 'Senin - Sabtu',
-                'lat' => 1.1290,
-                'lng' => 104.0530,
-                'tags' => ['Cabang Resmi OJK', 'Gadai Elektronik'],
-            ],
-        ];
     }
 @endphp
 
@@ -114,13 +69,13 @@
         width: 42px;
         height: 42px;
         border-radius: 12px;
-        background: linear-gradient(135deg, #FF6E2B 0%, #F49A67 100%);
+        background: var(--primary);
         color: #ffffff;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 18px;
-        box-shadow: 0 4px 14px rgba(255, 110, 43, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
     .locator-brand-title {
@@ -708,8 +663,8 @@
                 <i class="fa-solid fa-map-location-dot"></i>
             </div>
             <div>
-                <div class="locator-brand-title">Cabang Kita — {{ @$CONF->title ?? 'Gadai Mulia' }}</div>
-                <div class="locator-brand-sub">Jaringan Cabang Resmi Berizin & Diawasi OJK</div>
+                <div class="locator-brand-title">Cabang - {{ @$CONF->title ?? 'Gadai Mulia' }}</div>
+                <div class="locator-brand-sub">Jaringan Cabang Berizin & Diawasi OJK</div>
             </div>
         </div>
 
@@ -904,7 +859,7 @@
 
         const popupContent = `
             <div style="width: 260px; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; background: #ffffff;">
-                <div style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; padding: 14px;">
+                <div style="background: #b45309; color: #ffffff; padding: 14px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
                         <span style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 999px; font-weight: 600;">${branch.city}</span>
                         <span style="padding: 2px 8px; border-radius: 999px; font-weight: 700; background: ${status.isOpen ? '#10b981' : '#ef4444'}; color: #fff;">

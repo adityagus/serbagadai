@@ -2,6 +2,39 @@
 
 @section('pageTitle', $product->title)
 
+@push('customCss')
+<style>
+    .product-detail-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .product-cta-card {
+        margin-top: 64px;
+        margin-bottom: 0;
+        background: var(--bg-secondary);
+        border: 1px solid rgba(255, 110, 43, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+        .product-detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .product-cta-card {
+            margin-top: 40px;
+            padding: 24px 18px;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 @php
     $waNumber = preg_replace('/[^0-9]/', '', @$CONF->whatsapp ?: '6281181126771');
@@ -62,7 +95,7 @@
         @endif
 
         <!-- Persyaratan & Pricing -->
-        <div class="about-detail-grid" style="grid-template-columns: 0.9fr 1.1fr;">
+        <div class="about-detail-grid product-detail-grid">
             <div class="premium-about-card">
                 <h3>Persyaratan Pengajuan</h3>
                 <div class="cms-rich-content">
@@ -78,7 +111,7 @@
         </div>
 
         <!-- Call to Action Banner -->
-        <div class="service-detail-card" style="margin-top: 64px; margin-bottom: 0; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, var(--bg-secondary) 100%); border-color: rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+        <div class="service-detail-card product-cta-card">
             <div>
                 <span class="gold-text-badge">BUTUH DANA CEPAT?</span>
                 <h3 style="font-family: var(--font-heading); font-size: 28px; font-weight: 800; margin-bottom: 8px;">Dapatkan Dana Tunai Sekarang di {{ @$CONF->title ?? 'Gadai Mulia' }}!</h3>

@@ -2,6 +2,21 @@
 
 @section('pageTitle', 'Beranda')
 
+@push('customCss')
+    <style>
+        #cnafSlider,
+        #cnafSlider .cnaf-slide-banner-link {
+            cursor: grab;
+        }
+
+        #cnafSlider.is-dragging,
+        #cnafSlider.is-dragging * {
+            cursor: grabbing !important;
+            user-select: none;
+        }
+    </style>
+@endpush
+
 @section('content')
     @php
         $waNumber = preg_replace('/[^0-9]/', '', @$CONF->whatsapp ?: '6281181126771');
@@ -39,7 +54,7 @@
                             <div class="cnaf-slide-info">
                                 <div class="cnaf-slide-badge">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 2L3 7V12C3 16.5 6.8 20.7 12 22C17.2 20.7 21 16.5 21 12V7L12 2Z" fill="#02C3A8" />
+                                        <path d="M12 2L3 7V12C3 16.5 6.8 20.7 12 22C17.2 20.7 21 16.5 21 12V7L12 2Z" fill="#0f766e" />
                                         <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
                                     <span>Gadai Elektronik Berizin & Diawasi OJK</span>
@@ -111,65 +126,108 @@
     <!-- OJK and Trust Banner -->
     <section class="trust-banner" data-aos="fade-up" data-aos-duration="600">
         <div class="container trust-container">
-            <span class="trust-label">DISETUJUI & DIAWASI OLEH OJK</span>
+            <span class="trust-label">BERIZIN & DIAWASI OLEH OJK</span>
             <div class="trust-logos">
-                <span class="insurance-badge">Barang Jaminan 100% Aman & Diasuransikan</span>
+                <span class="insurance-badge">Barang Jaminan Aman Diasuransikan</span>
             </div>
         </div>
     </section>
 
     <!-- cnaf Style Keuntungan / Benefit Section -->
+    @php
+        $benefitTitle = !empty($page->benefit_title) ? $page->benefit_title : 'Keuntungan Gadai di Serba Gadai';
+        $benefitSubTitle = !empty($page->benefit_sub_title)
+            ? $page->benefit_sub_title
+            : 'Serba Gadai senantiasa memberikan kemudahan layanan gadai barang elektronik yang aman dan transparan dengan izin Otoritas Jasa Keuangan (OJK).';
+        $benefitItems = !empty($page->benefits) && count($page->benefits) > 0
+            ? $page->benefits
+            : [
+                (object) [
+                    'title' => 'Pengajuan Mudah',
+                    'description' => 'Cukup bawa KTP dan barang elektronik Anda (HP, Laptop, Kamera, TV). Proses tanpa BI checking dan tanpa persyaratan yang rumit.',
+                    'icon' => 'document',
+                    'color' => 'orange',
+                ],
+                (object) [
+                    'title' => 'Proses Cepat ± 8 Menit',
+                    'description' => 'Penaksiran unit dilakukan secara objektif sesuai harga pasar terkini dan pencairan dana langsung cair tunai atau transfer ke rekening Anda.',
+                    'icon' => 'clock',
+                    'color' => 'teal',
+                ],
+                (object) [
+                    'title' => 'Aman Diasuransikan',
+                    'description' => 'Barang jaminan disimpan di ruang brankas khusus bebas lembap, disegel di hadapan Anda, dan diawasi oleh OJK.',
+                    'icon' => 'lock',
+                    'color' => 'blue',
+                ],
+            ];
+    @endphp
     <section class="section-benefit" id="keuntungan">
         <div class="container">
             <div class="row">
                 <div class="col-md-12 benefit-content" data-aos="fade-up">
-                    <h2 class="benefit-heading">Keuntungan Gadai di Serba Gadai</h2>
-                    <p class="benefit-subheading">
-                        Serba Gadai senantiasa memberikan kemudahan layanan gadai barang elektronik yang aman, transparan,
-                        dan terpercaya dengan izin resmi Otoritas Jasa Keuangan (OJK).
-                    </p>
+                    <h2 class="benefit-heading">{{ $benefitTitle }}</h2>
+                    <p class="benefit-subheading">{{ $benefitSubTitle }}</p>
                 </div>
             </div>
             <div class="row-icon-benefit">
-                <div class="benefit-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="benefit-icon-wrapper icon-wrap-orange">
-                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
+                @foreach ($benefitItems as $bIdx => $bItem)
+                    @php
+                        $colorClass = match ($bItem->color ?? 'orange') {
+                            'teal' => 'icon-wrap-teal',
+                            'blue' => 'icon-wrap-blue',
+                            default => 'icon-wrap-orange',
+                        };
+                        $iconKey = $bItem->icon ?? 'document';
+                    @endphp
+                    <div class="benefit-card" data-aos="fade-up" data-aos-delay="{{ 100 + ($bIdx * 120) }}">
+                        <div class="benefit-icon-wrapper {{ $colorClass }}">
+                            @if ($iconKey === 'clock')
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            @elseif ($iconKey === 'lock')
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            @elseif ($iconKey === 'shield')
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <polyline points="9 12 11 14 15 10"></polyline>
+                                </svg>
+                            @elseif ($iconKey === 'wallet')
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                                    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                                    <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
+                                </svg>
+                            @elseif ($iconKey === 'check')
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            @else
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            @endif
+                        </div>
+                        <h5>{{ $bItem->title }}</h5>
+                        <p>{{ $bItem->description }}</p>
                     </div>
-                    <h5>Pengajuan Mudah</h5>
-                    <p>Cukup bawa KTP dan barang elektronik Anda (HP, Laptop, Kamera, TV). Proses tanpa BI checking dan
-                        tanpa persyaratan yang rumit.</p>
-                </div>
-                <div class="benefit-card" data-aos="fade-up" data-aos-delay="220">
-                    <div class="benefit-icon-wrapper icon-wrap-teal">
-                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                    </div>
-                    <h5>Proses Cepat ± 8 Menit</h5>
-                    <p>Penaksiran unit dilakukan secara objektif sesuai harga pasar terkini dan pencairan dana langsung cair
-                        tunai atau transfer ke rekening Anda.</p>
-                </div>
-                <div class="benefit-card" data-aos="fade-up" data-aos-delay="340">
-                    <div class="benefit-icon-wrapper icon-wrap-blue">
-                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                    </div>
-                    <h5>100% Aman & Diasuransikan</h5>
-                    <p>Barang jaminan disimpan di ruang brankas khusus bebas lembap, disegel resmi di hadapan Anda, dan
-                        diawasi resmi oleh OJK.</p>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -178,7 +236,7 @@
     {{-- <section class="cnaf-product-section" id="layanan">
         <div class="container">
             <div class="cnaf-product-header text-center" data-aos="fade-up">
-                <h2 class="cnaf-product-title">{{ !empty($page->product_title) ? $page->product_title : 'Produk & Simulasi CIMB Niaga Finance' }}</h2>
+                <h2 class="cnaf-product-title">{{ @$page->product_title }}</h2>
                 <p class="cnaf-product-desc">{{ !empty($page->product_sub_title) ? $page->product_sub_title : 'Cari tahu angsuran dan pilihan tenor sesuai dengan kemampuan kamu disini. Simulasikan pilihan pembiayaan kamu sekarang' }}</p>
             </div>
 
@@ -424,7 +482,7 @@
                             </div>
                             <div class="showcase-row">
                                 <span>Izin Operasional</span>
-                                <span class="highlight-blue">Resmi OJK</span>
+                                <span class="highlight-blue">OJK</span>
                             </div>
                         </div>
                     </div>
@@ -550,7 +608,7 @@
     <section class="page-content-section" id="lokasi-cabang">
         <div class="container">
             <div class="section-header-center">
-                <span class="section-badge center">CABANG & OUTLET</span>
+                <span class="section-badge center">CABANG</span>
                 <h2 class="section-title-dark text-center">Temukan Lokasi <span class="gold-text">Cabang Terdekat</span>
                 </h2>
                 <p class="section-desc-center text-center">Gunakan peta interaktif atau fitur deteksi lokasi untuk
@@ -617,8 +675,7 @@
                             <div class="cnaf-testi-card">
                                 <span class="cnaf-testi-quote-mark">“</span>
                                 <p class="cnaf-testi-text">"Kamera mirrorless dan lensa saya disimpan dengan sangat rapi
-                                    dan disegel langsung di depan saya. Bunganya ringan dan bisa ditebus fleksibel. Tempat
-                                    gadai elektronik paling terpercaya!"</p>
+                                    dan disegel langsung di depan saya. Bunganya ringan dan bisa ditebus fleksibel."</p>
                                 <div class="cnaf-testi-author-row">
                                     <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80"
                                         alt="Shinta P. Ramadhani" class="cnaf-testi-avatar"
@@ -750,8 +807,79 @@
             }
 
             if (slider) {
+                let isDragging = false;
+                let mouseStartX = 0;
+                let dragDeltaX = 0;
+                let dragMoved = false;
+
                 slider.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
-                slider.addEventListener('mouseleave', () => startAutoSlide());
+                slider.addEventListener('mouseleave', () => {
+                    if (!isDragging) startAutoSlide();
+                });
+
+                // Prevent native image/link ghost drag inside hero slider
+                slider.addEventListener('dragstart', (e) => {
+                    e.preventDefault();
+                });
+
+                // Mouse drag for desktop swiping
+                slider.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0) return;
+                    if (e.target.closest('button, .cnaf-dot, .cnaf-nav-btn')) return;
+
+                    isDragging = true;
+                    dragMoved = false;
+                    dragDeltaX = 0;
+                    mouseStartX = e.clientX;
+                    clearInterval(autoSlideTimer);
+                    track.style.transition = 'none';
+                    slider.classList.add('is-dragging');
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    dragDeltaX = e.clientX - mouseStartX;
+                    if (Math.abs(dragDeltaX) > 6) {
+                        dragMoved = true;
+                    }
+                    const sliderWidth = slider.offsetWidth || 1;
+                    const basePercent = -currentSlide * 100;
+                    const dragPercent = (dragDeltaX / sliderWidth) * 100;
+                    track.style.transform = `translateX(${basePercent + dragPercent}%)`;
+                });
+
+                function endMouseDrag() {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    track.style.transition = '';
+                    slider.classList.remove('is-dragging');
+
+                    const dragThreshold = 50;
+                    if (dragDeltaX < -dragThreshold) {
+                        nextCnafSlide();
+                    } else if (dragDeltaX > dragThreshold) {
+                        prevCnafSlide();
+                    } else {
+                        updateSlider();
+                        resetAutoSlide();
+                    }
+
+                    if (dragMoved) {
+                        setTimeout(() => {
+                            dragMoved = false;
+                        }, 60);
+                    }
+                }
+
+                window.addEventListener('mouseup', endMouseDrag);
+                window.addEventListener('blur', endMouseDrag);
+
+                slider.addEventListener('click', (e) => {
+                    if (dragMoved) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                }, true);
 
                 // Touch events for mobile swiping (just like cnaf)
                 slider.addEventListener('touchstart', (e) => {

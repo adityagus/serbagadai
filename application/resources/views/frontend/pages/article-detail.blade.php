@@ -2,6 +2,30 @@
 
 @section('pageTitle', $article->title)
 
+@push('customCss')
+<style>
+    .article-detail-card {
+        max-width: 920px;
+        margin: 0 auto 72px auto;
+        padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+        .article-detail-card {
+            padding: 24px 20px;
+            margin-bottom: 48px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .article-detail-card {
+            padding: 20px 16px;
+            margin-bottom: 36px;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <!-- Subpage Hero Section -->
 <section class="subhero-section">
@@ -15,7 +39,7 @@
 <!-- Article Content Section -->
 <section class="page-content-section">
     <div class="container">
-        <div class="service-detail-card" style="max-width: 920px; margin: 0 auto 72px auto; padding: 40px;">
+        <div class="service-detail-card article-detail-card">
             @if(!empty($article->banner_image) || !empty($article->featured_image))
                 <div style="margin-bottom: 32px; border-radius: var(--radius-md); overflow: hidden; max-height: 440px;">
                     <img src="{{ url('storage/'.($article->banner_image ?: $article->featured_image)) }}" alt="{{ $article->title }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.src='{{ url('serbamulia/assets/emas.jpg') }}'">

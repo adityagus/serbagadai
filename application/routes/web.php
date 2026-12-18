@@ -21,6 +21,7 @@ use App\Http\Controllers\BackEnd\ContactController;
 use App\Http\Controllers\BackEnd\ArticleController;
 use App\Http\Controllers\BackEnd\ProvinceController;
 use App\Http\Controllers\BackEnd\LocationController;
+use App\Http\Controllers\BackEnd\UtmController;
 use App\Http\Controllers\FrontEnd\PageController;
 
 Auth::routes();
@@ -46,9 +47,16 @@ Route::get('/storage/{path}', function ($path) {
 })->where('path', '.*');
 
 Route::get('/', [PageController::class,'home'])->name('home');
+// Route Dengan UTM
 Route::get('/simulasi', [PageController::class,'simulasi'])->name('simulasi');
+Route::get('/whatsapp', [PageController::class,'whatsapp'])->name('whatsapp');
+
 Route::get('/simulasi/search', [PageController::class,'searchTaksiran'])->middleware('throttle:60,1')->name('simulasi.search');
 Route::get('/simulasi/custom', [PageController::class,'calculateCustomTaksiran'])->middleware('throttle:60,1')->name('simulasi.custom');
+Route::get('/simulasi/wilayah', [PageController::class,'getWilayah'])->middleware('throttle:60,1')->name('simulasi.wilayah');
+Route::get('/simulasi/harga', [PageController::class,'getHargaWilayah'])->middleware('throttle:60,1')->name('simulasi.harga');
+Route::get('/simulasi/ref', [PageController::class,'getRefCode'])->middleware('throttle:60,1')->name('simulasi.ref');
+Route::post('/simulasi/utm-track', [PageController::class,'trackUtm'])->middleware('throttle:60,1')->name('simulasi.utm.track');
 Route::get('/about', [PageController::class,'about'])->name('about');
 Route::get('/services', [\App\Http\Controllers\FrontEnd\ProductController::class,'services'])->name('services');
 Route::get('/product/{slug?}', [\App\Http\Controllers\FrontEnd\ProductController::class,'index'])->name('product.detail');
@@ -124,6 +132,10 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function (
     Route::post('/setting-home-testimony-slider-save', [HomeController::class,'testimonySliderSave'])->name('admin.pages.home.testimony.slider.save');
     Route::post('/setting-home-testimony-slider-delete', [HomeController::class,'testimonySliderDelete'])->name('admin.pages.home.testimony.slider.delete');
 
+    Route::post('/setting-home-benefit-save', [HomeController::class,'benefitSave'])->name('admin.pages.home.benefit.save');
+    Route::post('/setting-home-benefit-item-save', [HomeController::class,'benefitItemSave'])->name('admin.pages.home.benefit.item.save');
+    Route::post('/setting-home-benefit-item-delete', [HomeController::class,'benefitItemDelete'])->name('admin.pages.home.benefit.item.delete');
+
     // PAGES ABOUT
     Route::get('/setting-about', [AboutController::class,'index'])->name('admin.pages.about');
     Route::post('/setting-about-general-save', [AboutController::class,'save'])->name('admin.pages.about.general.save');
@@ -177,6 +189,14 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function (
     Route::get('/contacts', [ContactController::class,'index'])->name('admin.contact');
     Route::get('/contact-data', [ContactController::class,'indexData'])->name('admin.contact.data');
     Route::get('/contact-export', [ContactController::class,'export'])->name('admin.contact.export');
+
+    // UTM TRACKING
+    Route::get('/utm', [UtmController::class,'index'])->name('admin.utm');
+    Route::get('/utm-data', [UtmController::class,'indexData'])->name('admin.utm.data');
+    Route::get('/utm-export', [UtmController::class,'export'])->name('admin.utm.export');
+    Route::post('/utm-whatsapp-template', [UtmController::class,'saveWhatsappTemplate'])->name('admin.utm.whatsapp.save');
+    Route::post('/utm-save', [UtmController::class,'save'])->name('admin.utm.save');
+    Route::post('/utm-delete/{id?}', [UtmController::class,'delete'])->name('admin.utm.delete');
 
     // ARTICLE
     Route::get('/articles', [ArticleController::class,'index'])->name('admin.article');

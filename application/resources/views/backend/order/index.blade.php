@@ -41,7 +41,7 @@
                                         <input placeholder="Find code" type="text" class="form-control" name="s_code" onchange="filter()">
                                     </td>
                                     <td class="all" >
-                                        <input placeholder="Find Pelanggan" type="text" class="form-control" name="s_name" onchange="filter()">
+                                        <input placeholder="Find Nasabah" type="text" class="form-control" name="s_name" onchange="filter()">
                                     </td>
                                     <td class="all" >
                                         <input placeholder="Find Telepon" type="text" class="form-control" name="s_phone" onchange="filter()">
@@ -70,7 +70,7 @@
                                 </tr>
                                 <tr>
                                     <th style="min-width: 100px;">Kode Pesanan</th>
-                                    <th style="min-width: 100px;">Pelanggan</th>
+                                    <th style="min-width: 100px;">Nasabah</th>
                                     <th style="min-width: 100px;">Telepon</th>
                                     <th style="min-width: 100px;">Deadline</th>
                                     <th style="min-width: 100px;">Status</th>

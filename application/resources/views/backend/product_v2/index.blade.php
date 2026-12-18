@@ -99,8 +99,8 @@
                                            name="product_title"
                                            class="form-control input-lg"
                                            style="font-size: 15px;"
-                                           value="{{ @$content->product_title ?: 'Produk & Simulasi CIMB Niaga Finance' }}"
-                                           placeholder="Contoh: Produk & Simulasi CIMB Niaga Finance / Produk Serba Gadai">
+                                           value="{{ @$content->product_title }}"
+                                           placeholder="Contoh: Produk & Layanan Serba Gadai">
                                     <div class="help-block help-block-error" id="product_title_error"></div>
                                 </div>
                             </div>

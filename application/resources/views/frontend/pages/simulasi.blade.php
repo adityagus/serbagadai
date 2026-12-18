@@ -44,6 +44,91 @@
             box-shadow: 0 0 0 4px rgba(255, 110, 43, 0.15);
         }
 
+        .input-control-custom {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-control-custom:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(255, 110, 43, 0.15);
+        }
+
+        .input-control-custom.is-invalid,
+        .input-select.is-invalid {
+            border-color: #EF4444 !important;
+            background: rgba(239, 68, 68, 0.08) !important;
+        }
+
+        .input-select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .wilayah-required {
+            color: #EF4444;
+        }
+
+        .wilayah-warn-badge {
+            display: none;
+            margin-left: 6px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: #EF4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            vertical-align: 2px;
+        }
+
+        .wilayah-warn-badge.is-visible {
+            display: inline-block;
+        }
+
+        .wilayah-hint {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .wilayah-hint.is-error {
+            color: #EF4444;
+            font-weight: 600;
+        }
+
+        .simulasi-consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 2px 0 4px;
+            cursor: pointer;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .simulasi-consent-checkbox {
+            width: 15px;
+            height: 15px;
+            margin: 2px 0 0;
+            flex-shrink: 0;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
         .clear-search-btn {
             position: absolute;
             right: 12px;
@@ -260,20 +345,21 @@
             padding: 15px 24px;
             font-size: 15px;
             font-weight: 700;
-            letter-spacing: 0.3px;
-            background: linear-gradient(135deg, var(--primary) 0%, #ff8c42 100%);
+            letter-spacing: 0.2px;
+            background: var(--primary);
             border: none;
             border-radius: var(--radius-sm);
             color: #ffffff;
             cursor: pointer;
-            box-shadow: 0 8px 24px rgba(255, 110, 43, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
             transition: var(--transition-smooth);
             margin-top: 14px;
         }
 
         .btn-simulasi-submit:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(255, 110, 43, 0.45);
+            background: #e55918;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
         }
 
         .btn-simulasi-submit:disabled {
@@ -283,8 +369,8 @@
 
         /* Item Highlight Banner */
         .selected-item-banner {
-            background: linear-gradient(135deg, rgba(8, 56, 84, 0.4) 0%, rgba(0, 78, 191, 0.15) 100%);
-            border: 1px solid rgba(0, 78, 191, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 16px 20px;
             margin-bottom: 20px;
@@ -296,8 +382,8 @@
         }
 
         :root.light-mode .selected-item-banner {
-            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
-            border-color: rgba(0, 78, 191, 0.2);
+            background: #f8fafc;
+            border-color: rgba(15, 23, 42, 0.1);
         }
 
         .selected-item-info h4 {
@@ -313,10 +399,21 @@
             color: var(--text-muted);
         }
 
+        .selected-item-price-val {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--primary);
+        }
+
+        :root.light-mode .selected-item-price-val,
+        :root.light-mode .autocomplete-item-price {
+            color: #c2410c;
+        }
+
         /* Range Summary Card */
         .range-highlight-card {
-            background: linear-gradient(135deg, rgba(255, 110, 43, 0.09) 0%, rgba(2, 195, 168, 0.08) 100%);
-            border: 1.5px solid rgba(255, 110, 43, 0.35);
+            background: rgba(20, 184, 166, 0.06);
+            border: 1px solid rgba(45, 212, 191, 0.3);
             border-radius: var(--radius-md);
             padding: 24px;
             margin-bottom: 20px;
@@ -325,28 +422,70 @@
             animation: fadeInResult 0.35s ease;
         }
 
+        :root.light-mode .range-highlight-card {
+            background: #f0fdf9;
+            border-color: rgba(15, 118, 110, 0.25);
+        }
+
         .range-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 4px 10px;
-            background: rgba(255, 110, 43, 0.15);
-            color: var(--primary);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-muted);
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            border-radius: 20px;
+            border-radius: 6px;
             margin-bottom: 10px;
+        }
+
+        :root.light-mode .range-badge {
+            background: rgba(15, 23, 42, 0.06);
+            color: #334155;
         }
 
         .range-main-val {
             font-family: var(--font-heading);
             font-size: 26px;
             font-weight: 800;
-            color: #02C3A8;
+            color: #2dd4bf;
             line-height: 1.25;
             margin-bottom: 4px;
+        }
+
+        :root.light-mode .range-main-val {
+            color: #0f766e;
+        }
+
+        .simulasi-note-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 18px 0 16px 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+        }
+
+        :root.light-mode .simulasi-note-text {
+            background: #f8fafc;
+            border-color: rgba(15, 23, 42, 0.1);
+        }
+
+        .simulasi-note-text svg {
+            color: #2dd4bf;
+            vertical-align: -2px;
+            margin-right: 6px;
+            display: inline-block;
+        }
+
+        :root.light-mode .simulasi-note-text svg {
+            color: #0f766e;
         }
 
         @media (max-width: 576px) {
@@ -462,9 +601,15 @@
             width: 44px;
             height: 44px;
             flex-shrink: 0;
-            background: rgba(2, 195, 168, 0.12);
-            border-color: rgba(2, 195, 168, 0.3);
-            color: #02C3A8;
+            background: rgba(45, 212, 191, 0.12);
+            border-color: rgba(45, 212, 191, 0.28);
+            color: #2dd4bf;
+        }
+
+        :root.light-mode .simulasi-icon-box {
+            background: rgba(15, 118, 110, 0.1);
+            border-color: rgba(15, 118, 110, 0.24);
+            color: #0f766e;
         }
 
         .selected-item-price {
@@ -480,6 +625,103 @@
 
         .simulasi-security-card {
             padding: 24px;
+        }
+
+        .simulasi-security-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+        }
+
+        .simulasi-security-heading svg {
+            color: #2dd4bf;
+            flex-shrink: 0;
+        }
+
+        :root.light-mode .simulasi-security-heading svg,
+        :root.light-mode .simulasi-security-list li svg {
+            color: #0f766e;
+        }
+
+        .simulasi-security-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .simulasi-security-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.5;
+        }
+
+        .simulasi-security-list li svg {
+            color: #2dd4bf;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .simulasi-cta-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .btn-wa-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 50px;
+            padding: 15px 20px;
+            background: #15803d;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-wa-cta:hover {
+            background: #166534;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-wa-cta:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+        }
+
+        .btn-wa-cta:focus-visible {
+            outline: 3px solid rgba(22, 163, 74, 0.45);
+            outline-offset: 2px;
+        }
+
+        .btn-wa-cta svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
         }
 
         .simulasi-security-actions {
@@ -708,11 +950,8 @@
                     <div class="calculator-card">
                         <div class="simulasi-card-header">
                             <div class="feature-icon-wrapper simulasi-icon-box">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="5" y="2" width="14" height="20" rx="3" stroke="currentColor"
-                                        stroke-width="2" />
-                                    <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 14H7v-2h6v2zm4-4H7v-2h10v2zm0-4H7V7h10v2z" />
                                 </svg>
                             </div>
                             <div>
@@ -724,8 +963,19 @@
 
                         <div style="height: 1px; background: var(--border-color); margin: 20px 0 24px 0;"></div>
 
-                        <!-- 2 INPUT FORM (KHUSUS ELEKTRONIK) -->
+                        <!-- FORM SIMULASI ELEKTRONIK -->
                         <div class="calc-form" style="margin-bottom: 24px;">
+                            <!-- Input Pertama: Nama Lengkap -->
+                            <div class="input-group" style="display: block; width: 100%;">
+                                <label class="input-label" for="simulasi-customer-name">
+                                    Nama Lengkap <span class="wilayah-required">*</span>
+                                    <span class="wilayah-warn-badge" id="customer-name-warn">Wajib diisi</span>
+                                </label>
+                                <input type="text" id="simulasi-customer-name" class="input-control-custom"
+                                    placeholder="Masukkan nama lengkap Anda" maxlength="100" required>
+                                <p class="wilayah-hint is-error" id="customer-name-error" style="display: none;">Silakan isi Nama Lengkap terlebih dahulu.</p>
+                            </div>
+
                             <!-- Input 1: Jenis Barang -->
                             <div class="input-group">
                                 <label class="input-label" for="simulasi-jenis">1. Jenis Barang Elektronik</label>
@@ -742,11 +992,9 @@
                             <div class="input-group" style="position: relative;">
                                 <label class="input-label" for="simulasi-nama">2. Nama Barang Elektronik</label>
                                 <div class="search-input-wrapper">
-                                    <span class="search-icon-badge">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <circle cx="11" cy="11" r="8"></circle>
-                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <span class="search-icon-badge" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
                                         </svg>
                                     </span>
                                     <input type="text" id="simulasi-nama" class="input-search-custom"
@@ -755,11 +1003,9 @@
                                         oninput="handleSearchInput(this.value)">
                                     <input type="hidden" id="simulasi-kode" value="">
                                     <button type="button" class="clear-search-btn" id="btn-clear-search"
-                                        onclick="clearSearch()" title="Hapus">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        onclick="clearSearch()" title="Hapus pencarian" aria-label="Hapus pencarian">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
                                         </svg>
                                     </button>
                                     <!-- Autocomplete Results Dropdown with Skeleton Loading -->
@@ -767,7 +1013,7 @@
                                 </div>
 
                                 <!-- Quick Suggestion Chips with Solid Icons -->
-                                <div class="quick-chips-wrapper">
+                                {{-- <div class="quick-chips-wrapper">
                                     <span class="quick-chip-label">Populer:</span>
                                     <span class="quick-chip" onclick="quickSelect('iPhone 15 Pro Max 256GB')">
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"
@@ -805,18 +1051,32 @@
                                                 d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
                                         </svg>PS5 Slim
                                     </span>
-                                </div>
+                                </div> --}}
                             </div>
 
-                            <!-- SUBMIT SIMULASI BUTTON -->
+                            <!-- Input 3: Wilayah -->
+                            <div class="input-group" style="display: block; width: 100%;">
+                                <label class="input-label" for="simulasi-wilayah">
+                                    3. Wilayah <span class="wilayah-required">*</span>
+                                    <span class="wilayah-warn-badge" id="wilayah-warn">Wajib dipilih</span>
+                                </label>
+                                <select class="input-select" id="simulasi-wilayah" onchange="onWilayahChange()" disabled>
+                                    <option value="">Pilih barang terlebih dahulu</option>
+                                </select>
+                                <p class="wilayah-hint" id="wilayah-hint">Harga taksiran mengikuti wilayah cabang tempat Anda menggadaikan barang.</p>
+                            </div>
+
+                            <!-- Checklist & SUBMIT SIMULASI BUTTON -->
+                            <div>
+                                <label class="simulasi-consent-label" for="simulasi-offer-consent">
+                                    <input type="checkbox" id="simulasi-offer-consent" class="simulasi-consent-checkbox">
+                                    <span>Untuk memudahkan penyampaian informasi ke depannya, apakah kakak berkenan jika Kami menawarkan produk pada jam 08.00 - 18.00 (Hari Kerja) atau setiap saat? <span class="wilayah-required">*</span></span>
+                                </label>
+                                <p class="wilayah-hint is-error" id="checklist-error" style="display: none; margin-top: 4px;">Silakan centang persetujuan terlebih dahulu.</p>
+                            </div>
                             <button type="button" class="btn-simulasi-submit" id="btn-submit-simulasi"
                                 onclick="submitSimulasi()">
                                 <span id="btn-submit-text">Simulasikan Taksiran Sekarang</span>
-                                <svg id="btn-submit-icon" width="20" height="20" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <path d="M5 12h14"></path>
-                                    <path d="m12 5 7 7-7 7"></path>
-                                </svg>
                             </button>
                         </div>
 
@@ -826,26 +1086,12 @@
                             <div class="selected-item-banner" id="item-banner" style="display: none;">
                                 <div class="selected-item-info">
                                     <h4 id="banner-item-name">-</h4>
-                                    <p id="banner-item-meta">-</p>
-                                </div>
-                                <div class="selected-item-price">
-                                    <span
-                                        style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); display: block;">Estimasi
-                                        Pasar</span>
-                                    <span style="font-weight: 800; font-size: 15px; color: var(--primary);"
-                                        id="banner-item-price">-</span>
                                 </div>
                             </div>
 
                             <!-- RENTANG UTAMA ESTIMASI PENCAIRAN -->
                             <div class="range-highlight-card" id="range-card">
                                 <div class="range-badge">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2">
-                                        <polygon
-                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                        </polygon>
-                                    </svg>
                                     Estimasi Nilai Pencairan Bersih
                                 </div>
                                 <div class="range-sub-val">Rentang Dana Cair Bersih (Terendah s/d Tertinggi):</div>
@@ -853,26 +1099,20 @@
                             </div>
 
                             <!-- TULISAN DIBAWAH RANGE CARD & DIATAS BUTTON AJUKAN -->
-                            <p class="simulasi-note-text"
-                                style="font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 18px 0 16px 0; text-align: center; background: rgba(2, 195, 168, 0.08); border: 1px dashed rgba(2, 195, 168, 0.4); padding: 12px 16px; border-radius: 12px;">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#02C3A8"
-                                    stroke-width="2"
-                                    style="vertical-align: -2px; margin-right: 6px; display: inline-block;">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            <p class="simulasi-note-text">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
                                 </svg>
                                 Nilai pencairan akhir ditentukan berdasarkan hasil pemeriksaan fisik perangkat secara
                                 langsung di cabang Serba Gadai.
                             </p>
 
                             <!-- ACTION CTA BUTTONS -->
-                            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px;">
+                            <div class="simulasi-cta-wrap">
                                 <a href="https://api.whatsapp.com/send?phone={{ $waNumber }}" id="wa-submit-btn"
-                                    target="_blank" class="btn btn-primary btn-block calc-btn"
-                                    style="padding: 16px; justify-content: center;">
+                                    target="_blank" rel="noopener" onclick="trackUtmClick()" class="btn-wa-cta">
                                     <span>Ajukan Gadai Barang Ini</span>
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path
                                             d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.98 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16.02C14.36 16.93 14.79 16.75 15.23 16.7C15.68 16.66 16.69 16.1 16.89 15.53C17.1 14.96 17.1 14.47 17.04 14.36C16.97 14.26 16.81 14.2 16.56 14.08C16.31 13.95 15.09 13.35 14.87 13.27C14.64 13.18 14.48 13.14 14.31 13.39C14.15 13.64 13.67 14.2 13.53 14.36C13.38 14.53 13.24 14.55 12.99 14.43C12.74 14.3 11.94 14.04 11 13.2C10.26 12.54 9.77 11.73 9.62 11.48C9.48 11.23 9.61 11.1 9.73 10.97C9.84 10.86 9.98 10.68 10.1 10.54C10.23 10.39 10.27 10.29 10.35 10.13C10.43 9.96 10.39 9.82 10.33 9.7C10.27 9.57 9.77 8.35 9.56 7.86C9.36 7.38 9.16 7.44 9.01 7.43C8.86 7.43 8.7 7.33 8.53 7.33Z" />
@@ -916,7 +1156,7 @@
                                     <span style="font-weight: 800; color: var(--primary); font-size: 16px;">3</span>
                                 </div>
                                 <div>
-                                    <h4 class="feature-title">Pemeriksaan ± 8 Menit & Dana Cair</h4>
+                                    <h4 class="feature-title">Dana Cair Dalam Hitungan Menit</h4>
                                     <p class="feature-desc-text">Petugas penaksir bersertifikasi akan memeriksa unit, dana
                                         langsung cair tunai atau transfer rekening tanpa potongan tersembunyi.</p>
                                 </div>
@@ -926,15 +1166,31 @@
 
                     <!-- Keamanan & Regulasi Card -->
                     <div class="o-card simulasi-security-card">
-                        <h4
-                            style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">
-                            🛡️ Jaminan Keamanan Serba Gadai
+                        <h4 class="simulasi-security-heading">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                            </svg>
+                            <span>Jaminan Keamanan Serba Gadai</span>
                         </h4>
-                        <ul
-                            style="list-style: none; padding: 0; margin: 0 0 16px 0; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted); font-size: 13px;">
-                            <li>✓ Berizin resmi dan diawasi oleh Otoritas Jasa Keuangan (OJK).</li>
-                            <li>✓ Barang disimpan di ruang khusus bersegel dan terlindungi asuransi 100%.</li>
-                            <li>✓ Tidak ada biaya tersembunyi, perhitungan sewa modal dan admin transparan.</li>
+                        <ul class="simulasi-security-list">
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg>
+                                <span>Berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).</span>
+                            </li>
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg>
+                                <span>Barang disimpan di ruang khusus bersegel dan terlindungi asuransi.</span>
+                            </li>
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg>
+                                <span>Tidak ada biaya tersembunyi, perhitungan sewa modal dan admin transparan.</span>
+                            </li>
                         </ul>
                         <div class="simulasi-security-actions">
                             <a href="{{ route('outlet') }}" class="btn btn-outline btn-sm">Temukan Outlet Terdekat →</a>
@@ -971,6 +1227,65 @@
 
             // Initial Popular Items loaded from controller
             const initialItems = @json($initialItems ?? []);
+            let utmSession = @json($utmSession ?? []);
+            try {
+                if (utmSession && Object.keys(utmSession).length > 0) {
+                    window.sessionStorage.setItem('utm_params', JSON.stringify(utmSession));
+                } else {
+                    const storedUtm = window.sessionStorage.getItem('utm_params');
+                    if (storedUtm) {
+                        utmSession = JSON.parse(storedUtm) || {};
+                    }
+                }
+            } catch (e) {}
+
+            function buildUtmSuffix() {
+                const source = utmSession && utmSession.utm_source ? utmSession.utm_source : '';
+                const code = utmSession && utmSession.unique_code ? utmSession.unique_code : '';
+                let out = '';
+
+                if (source) {
+                    const medium = utmSession.utm_medium ? utmSession.utm_medium : '';
+                    const campaign = utmSession.utm_campaign ? utmSession.utm_campaign : '';
+                    const refParts = [source];
+                    if (medium) refParts.push(medium);
+                    if (campaign) refParts.push(campaign);
+                    out += `* Sumber: ${refParts.join(' - ')}\n`;
+                }
+
+                if (code) {
+                    out += `* Kode Ref: ${code}\n`;
+                }
+
+                return out;
+            }
+
+            window.trackUtmClick = function() {
+                const nameEl = document.getElementById('simulasi-customer-name');
+                const consentEl = document.getElementById('simulasi-offer-consent');
+                const customerName = nameEl ? nameEl.value.trim() : '';
+                const offerConsent = !!(consentEl && consentEl.checked);
+
+                if ((!utmSession || !utmSession.utm_source) && !customerName) return;
+
+                const payload = Object.assign({}, utmSession || {}, {
+                    customer_name: customerName,
+                    offer_consent: offerConsent,
+                    region_id: currentItem && currentItem.region_id ? currentItem.region_id : null
+                });
+
+                fetch("{{ route('simulasi.utm.track') }}", {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                }).catch(function() {});
+            };
 
             // Handle Enter key in input
             window.handleKeyDown = function(e) {
@@ -998,6 +1313,7 @@
                     codeInput.value = '';
                 }
                 selectedItem = null;
+                resetWilayah();
 
                 const trimmed = val.trim();
 
@@ -1028,6 +1344,7 @@
                     codeInput.value = '';
                 }
                 selectedItem = null;
+                resetWilayah();
                 document.getElementById('btn-clear-search').style.display = 'none';
                 document.getElementById('dropdown-search').style.display = 'none';
             };
@@ -1115,8 +1432,8 @@
                                     if (codeInput && target.code) {
                                         codeInput.value = target.code;
                                     }
-                                    setItem(target, true);
                                     dropdown.style.display = 'none';
+                                    finalizeSimulasi(target);
                                 }
                             } else {
                                 renderEmptyDropdown(keyword);
@@ -1152,6 +1469,7 @@
                         selectedItem = item;
                         document.getElementById('btn-clear-search').style.display = 'flex';
                         dropdown.style.display = 'none';
+                        loadWilayahOptions(item);
                     });
                     dropdown.appendChild(div);
                 });
@@ -1186,8 +1504,7 @@
                 if (banner) {
                     banner.style.display = 'flex';
                     document.getElementById('banner-item-name').textContent = item.name;
-                    document.getElementById('banner-item-meta').textContent = `${item.brand} • Kode: ${item.code}`;
-                    document.getElementById('banner-item-price').textContent = item.base_price_fmt;
+                    
                 }
 
                 // Update Range Main Box
@@ -1215,6 +1532,314 @@
                 }
             }
 
+            // =====================================================
+            // WILAYAH, IDENTITAS & VALIDASI
+            // =====================================================
+            const WILAYAH_STORAGE_KEY = 'sg_selected_wilayah';
+            const WILAYAH_DEFAULT_HINT = 'Harga taksiran mengikuti wilayah cabang tempat Anda menggadaikan barang.';
+            let wilayahLoadedFor = null;
+            let wilayahRequest = null;
+
+            function formatRupiah(val) {
+                return 'Rp ' + Math.round(Number(val) || 0).toLocaleString('id-ID');
+            }
+
+            function getWilayahSelect() {
+                return document.getElementById('simulasi-wilayah');
+            }
+
+            function readSavedWilayah() {
+                try {
+                    return localStorage.getItem(WILAYAH_STORAGE_KEY) || '';
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function saveWilayah(val) {
+                try {
+                    localStorage.setItem(WILAYAH_STORAGE_KEY, val);
+                } catch (e) {}
+            }
+
+            function setWilayahHint(msg, isError) {
+                const hint = document.getElementById('wilayah-hint');
+                if (!hint) return;
+                hint.textContent = msg;
+                hint.classList.toggle('is-error', !!isError);
+            }
+
+            function markWilayahInvalid(show) {
+                const sel = getWilayahSelect();
+                const badge = document.getElementById('wilayah-warn');
+                if (sel) sel.classList.toggle('is-invalid', show);
+                if (badge) badge.classList.toggle('is-visible', show);
+            }
+
+            function hideResults() {
+                const resultsWrapper = document.getElementById('kalkulator-hasil');
+                if (resultsWrapper) {
+                    resultsWrapper.style.display = 'none';
+                }
+                currentItem = null;
+            }
+
+            function resetWilayah() {
+                const sel = getWilayahSelect();
+                wilayahLoadedFor = null;
+                wilayahRequest = null;
+                if (sel) {
+                    sel.innerHTML = '<option value="">Pilih barang terlebih dahulu</option>';
+                    sel.disabled = true;
+                }
+                markWilayahInvalid(false);
+                setWilayahHint(WILAYAH_DEFAULT_HINT, false);
+            }
+
+            function populateWilayah(regions) {
+                const sel = getWilayahSelect();
+                if (!regions.length) {
+                    sel.innerHTML = '<option value="">Wilayah tidak tersedia</option>';
+                    sel.disabled = true;
+                    setWilayahHint('Harga per wilayah untuk barang ini belum tersedia, estimasi memakai harga umum.', false);
+                    return regions;
+                }
+
+                sel.innerHTML = '<option value="">-- Pilih Wilayah (Wajib) --</option>' +
+                    regions.map(r =>
+                        `<option value="${escapeHtml(String(r.region_id))}">${escapeHtml(r.region_name)}</option>`
+                    ).join('');
+
+                const saved = readSavedWilayah();
+                if (saved && regions.some(r => String(r.region_id) === saved)) {
+                    sel.value = saved;
+                }
+                sel.disabled = false;
+                return regions;
+            }
+
+            function loadWilayahOptions(item) {
+                const sel = getWilayahSelect();
+                if (!sel || !item || !item.detail_id) {
+                    resetWilayah();
+                    return Promise.resolve([]);
+                }
+                if (wilayahLoadedFor === item.detail_id && wilayahRequest) {
+                    return wilayahRequest;
+                }
+
+                const detailId = item.detail_id;
+                wilayahLoadedFor = detailId;
+                markWilayahInvalid(false);
+                setWilayahHint(WILAYAH_DEFAULT_HINT, false);
+
+                if (Array.isArray(item.regions)) {
+                    wilayahRequest = Promise.resolve(populateWilayah(item.regions));
+                    return wilayahRequest;
+                }
+
+                sel.disabled = true;
+                sel.innerHTML = '<option value="">Memuat wilayah...</option>';
+
+                wilayahRequest = fetch(`{{ route('simulasi.wilayah') }}?detail_id=${encodeURIComponent(detailId)}`, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    })
+                    .then(res => res.ok ? res.json() : { data: [] })
+                    .catch(() => ({ data: [] }))
+                    .then(res => {
+                        if (wilayahLoadedFor !== detailId) return [];
+                        const regions = Array.isArray(res.data) ? res.data : [];
+                        item.regions = regions;
+                        return populateWilayah(regions);
+                    });
+
+                return wilayahRequest;
+            }
+
+            function buildBreakdown(price) {
+                const min = Math.round(price * 0.40);
+                const max = Math.round(price * 1.00);
+                const rangeFmt = formatRupiah(min) + ' - ' + formatRupiah(max);
+                return {
+                    range: {
+                        taksir_min: min,
+                        taksir_max: max,
+                        pinjaman_min: min,
+                        pinjaman_max: max,
+                        pencairan_min: min,
+                        pencairan_max: max,
+                        admin_min: 0,
+                        admin_max: 0,
+                        taksir_range_fmt: rangeFmt,
+                        pinjaman_range_fmt: rangeFmt,
+                        pencairan_range_fmt: rangeFmt,
+                        admin_range_fmt: 'Rp 0'
+                    }
+                };
+            }
+
+            function finalizeSimulasi(item, done) {
+                const finish = function(ok) {
+                    if (typeof done === 'function') done(ok);
+                };
+
+                loadWilayahOptions(item).then(function(regions) {
+                    if (!regions.length) {
+                        setItem(item, true);
+                        scrollToResults();
+                        finish(true);
+                        return;
+                    }
+
+                    const sel = getWilayahSelect();
+                    const regionId = sel.value;
+                    if (!regionId) {
+                        hideResults();
+                        markWilayahInvalid(true);
+                        setWilayahHint('Silakan pilih wilayah terlebih dahulu untuk melihat estimasi taksiran.', true);
+                        sel.focus();
+                        finish(false);
+                        return;
+                    }
+
+                    markWilayahInvalid(false);
+                    setWilayahHint(WILAYAH_DEFAULT_HINT, false);
+                    const regionName = sel.options[sel.selectedIndex].text;
+
+                    const syncRegionRef = function() {
+                        fetch(`{{ route('simulasi.ref') }}?wilayah=${encodeURIComponent(regionId)}`, {
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                    'Accept': 'application/json'
+                                }
+                            })
+                            .then(r => r.ok ? r.json() : null)
+                            .then(ref => {
+                                if (ref && ref.status === 'success' && ref.unique_code) {
+                                    utmSession = Object.assign({}, utmSession || {}, {
+                                        unique_code: ref.unique_code
+                                    });
+                                    try {
+                                        window.sessionStorage.setItem('utm_params', JSON.stringify(utmSession));
+                                    } catch (e) {}
+                                    updateWhatsAppLink();
+                                }
+                            })
+                            .catch(() => {});
+                    };
+
+                    const region = (item.regions || []).find(r => String(r.region_id) === String(regionId));
+                    const regionPrice = region ? Number(region.price) : 0;
+                    if (regionPrice > 0) {
+                        setItem(Object.assign({}, item, {
+                            base_price: regionPrice,
+                            base_price_fmt: formatRupiah(regionPrice),
+                            breakdown: buildBreakdown(regionPrice),
+                            region_id: regionId,
+                            region_name: regionName
+                        }), true);
+                        syncRegionRef();
+                        scrollToResults();
+                        finish(true);
+                        return;
+                    }
+
+                    fetch(`{{ route('simulasi.harga') }}?detail_id=${encodeURIComponent(item.detail_id)}&wilayah=${encodeURIComponent(regionId)}`, {
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Accept': 'application/json'
+                            }
+                        })
+                        .then(res => {
+                            if (!res.ok) throw new Error('Network error');
+                            return res.json();
+                        })
+                        .then(res => {
+                            if (res.status === 'success' && res.data) {
+                                setItem(Object.assign({}, item, {
+                                    base_price: res.data.base_price,
+                                    base_price_fmt: res.data.base_price_fmt,
+                                    breakdown: res.data.breakdown,
+                                    region_id: regionId,
+                                    region_name: regionName
+                                }), true);
+                                syncRegionRef();
+                                scrollToResults();
+                                finish(true);
+                            } else {
+                                hideResults();
+                                setWilayahHint(res.message || 'Harga barang untuk wilayah ini belum tersedia.', true);
+                                finish(false);
+                            }
+                        })
+                        .catch(function(err) {
+                            console.error('Harga wilayah error:', err);
+                            setWilayahHint('Gagal memuat harga wilayah, silakan coba lagi.', true);
+                            finish(false);
+                        });
+                });
+            }
+
+            window.onWilayahChange = function() {
+                const sel = getWilayahSelect();
+                if (!sel) return;
+                if (sel.value) {
+                    saveWilayah(sel.value);
+                    markWilayahInvalid(false);
+                    setWilayahHint(WILAYAH_DEFAULT_HINT, false);
+                }
+                if (sel.value && currentItem && selectedItem) {
+                    finalizeSimulasi(selectedItem);
+                }
+            };
+
+            function setCustomerNameInvalid(show) {
+                const nameEl = document.getElementById('simulasi-customer-name');
+                const warnEl = document.getElementById('customer-name-warn');
+                const errEl = document.getElementById('customer-name-error');
+                if (nameEl) nameEl.classList.toggle('is-invalid', show);
+                if (warnEl) warnEl.classList.toggle('is-visible', show);
+                if (errEl) errEl.style.display = show ? 'block' : 'none';
+            }
+
+            function setCheckListInvalid(show) {
+                const checkEl = document.getElementById('simulasi-offer-consent');
+                const errEl = document.getElementById('checklist-error');
+                if (checkEl) checkEl.classList.toggle('is-invalid', show);
+                if (errEl) errEl.style.display = show ? 'block' : 'none';
+            }
+
+            function validateIdentityAndConsent() {
+                const nameEl = document.getElementById('simulasi-customer-name');
+                const checkEl = document.getElementById('simulasi-offer-consent');
+                const val = nameEl ? nameEl.value.trim() : '';
+
+                if (!val) {
+                    setCustomerNameInvalid(true);
+                    if (nameEl) {
+                        const y = nameEl.getBoundingClientRect().top + window.pageYOffset - 110;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                        nameEl.focus();
+                    }
+                    return false;
+                }
+                setCustomerNameInvalid(false);
+
+                if (checkEl && !checkEl.checked) {
+                    setCheckListInvalid(true);
+                    const z = checkEl.getBoundingClientRect().top + window.pageYOffset - 110;
+                    window.scrollTo({ top: z, behavior: 'smooth' });
+                    checkEl.focus();
+                    return false;
+                }
+                setCheckListInvalid(false);
+
+                return true;
+            }
+
             // SUBMIT SIMULASI BUTTON ACTION
             window.submitSimulasi = function() {
                 const inputVal = document.getElementById('simulasi-nama').value.trim();
@@ -1226,6 +1851,10 @@
 
                 // Close dropdown
                 document.getElementById('dropdown-search').style.display = 'none';
+
+                if (!validateIdentityAndConsent()) {
+                    return;
+                }
 
                 if (!inputVal) {
                     document.getElementById('simulasi-nama').focus();
@@ -1242,17 +1871,19 @@
                     resultsWrapper.classList.add('is-loading');
                 }
 
+                const resetSubmitState = function() {
+                    btn.disabled = false;
+                    btnText.textContent = 'Simulasikan Taksiran Sekarang';
+                    if (resultsWrapper) {
+                        resultsWrapper.classList.remove('is-loading');
+                    }
+                };
+
                 // If user already clicked this item from autocomplete dropdown or quick chips
                 if (selectedItem && ((codeVal && selectedItem.code === codeVal) || (!codeVal && selectedItem.name
                         .toLowerCase() === inputVal.toLowerCase()))) {
                     setTimeout(function() {
-                        btn.disabled = false;
-                        btnText.textContent = 'Simulasikan Taksiran Sekarang';
-                        if (resultsWrapper) {
-                            resultsWrapper.classList.remove('is-loading');
-                        }
-                        setItem(selectedItem, true);
-                        scrollToResults();
+                        finalizeSimulasi(selectedItem, resetSubmitState);
                     }, 350);
                     return;
                 }
@@ -1275,12 +1906,6 @@
                     .then(res => res.json())
                     .then(res => {
                         setTimeout(function() {
-                            btn.disabled = false;
-                            btnText.textContent = 'Simulasikan Taksiran Sekarang';
-                            if (resultsWrapper) {
-                                resultsWrapper.classList.remove('is-loading');
-                            }
-
                             if (res.status === 'success' && res.data && res.data.length > 0) {
                                 const matched = (codeVal ? res.data.find(d => d.code === codeVal) :
                                     null) || res.data[0];
@@ -1289,19 +1914,19 @@
                                     codeInput.value = matched.code;
                                 }
                                 document.getElementById('simulasi-nama').value = matched.name;
-                                setItem(matched, true);
-                            } else if (currentItem) {
-                                setItem(currentItem, true);
+                                finalizeSimulasi(matched, resetSubmitState);
+                                return;
                             }
-                            scrollToResults();
+
+                            resetSubmitState();
+                            if (currentItem) {
+                                setItem(currentItem, true);
+                                scrollToResults();
+                            }
                         }, 350);
                     })
                     .catch(err => {
-                        btn.disabled = false;
-                        btnText.textContent = 'Simulasikan Taksiran Sekarang';
-                        if (resultsWrapper) {
-                            resultsWrapper.classList.remove('is-loading');
-                        }
+                        resetSubmitState();
                         console.error('Submit error:', err);
                     });
             };
@@ -1319,16 +1944,70 @@
                 }
             }
 
+            const waTemplateElektronik = @json(@$CONF->whatsapp_simulasi_elektronik ?: \App\Http\Controllers\BackEnd\UtmController::DEFAULT_WA_ELEKTRONIK);
+
+            function getCustomerName() {
+                const nameEl = document.getElementById('simulasi-customer-name');
+                return nameEl ? nameEl.value.trim() : '';
+            }
+
+            function getConsentText() {
+                const consentEl = document.getElementById('simulasi-offer-consent');
+                return consentEl && consentEl.checked ?
+                    'Saya setuju untuk diinfokan promo melalui Whatsapp.' :
+                    '';
+            }
+
+            function getUtmSourceLabel() {
+                return utmSession && utmSession.utm_source ? utmSession.utm_source : '';
+            }
+
+            function renderWaTemplate(template, vars) {
+                const lines = String(template || '').split(/\r?\n/);
+                const out = [];
+                lines.forEach(function(line) {
+                    const tokens = line.match(/\{[a-z_]+\}/g);
+                    if (tokens && tokens.every(function(t) { return !vars[t.slice(1, -1)]; })) {
+                        return;
+                    }
+                    let rendered = line.replace(/\{([a-z_]+)\}/g, function(_, key) {
+                        return vars[key] !== undefined && vars[key] !== null ? String(vars[key]) : '';
+                    });
+                    rendered = rendered.replace(/\s{2,}/g, ' ').trim();
+                    if (rendered === '' && out.length > 0 && out[out.length - 1] === '') {
+                        return;
+                    }
+                    out.push(rendered);
+                });
+                return out.join('\n').trim();
+            }
+
+            function getUtmVars() {
+                const u = utmSession || {};
+                return {
+                    sumber: getUtmSourceLabel(),
+                    utm_source: u.utm_source || '',
+                    utm_medium: u.utm_medium || '',
+                    utm_campaign: u.utm_campaign || '',
+                    utm_term: u.utm_term || '',
+                    utm_content: u.utm_content || '',
+                    utm_gpb: u.utm_gpb || '',
+                    kode_ref: u.unique_code || ''
+                };
+            }
+
             // Update WhatsApp CTA link with pre-filled assessment inquiry (Min - Max Range)
             function updateWhatsAppLink() {
                 if (!currentItem) return;
 
                 const range = currentItem.breakdown.range;
-
-                const msg = `Halo Serba Gadai, saya ingin mengajukan taksiran gadai elektronik:\n` +
-                    `• Barang: ${currentItem.name} (${currentItem.brand})\n` +
-                    `• Estimasi Rentang Pencairan: ${range.pencairan_range_fmt}\n\n` +
-                    `Mohon info kelengkapan persyaratan dan jadwal kunjungan cabang terdekat. Terima kasih.`;
+                const msg = renderWaTemplate(waTemplateElektronik, Object.assign({
+                    nama: getCustomerName(),
+                    barang: `${currentItem.name} (${currentItem.brand})`,
+                    wilayah: currentItem.region_name || '',
+                    estimasi: range.pencairan_range_fmt,
+                    persetujuan: getConsentText()
+                }, getUtmVars()));
 
                 const waUrl = `https://api.whatsapp.com/send?phone=${waBasePhone}&text=${encodeURIComponent(msg)}`;
                 const btn = document.getElementById('wa-submit-btn');
@@ -1336,6 +2015,22 @@
                     btn.href = waUrl;
                 }
             }
+
+            ['simulasi-customer-name', 'simulasi-offer-consent'].forEach(function(id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    const eventName = id === 'simulasi-customer-name' ? 'input' : 'change';
+                    el.addEventListener(eventName, function() {
+                        if (id === 'simulasi-customer-name' && el.value.trim()) {
+                            setCustomerNameInvalid(false);
+                        }
+                        if (id === 'simulasi-offer-consent' && el.checked) {
+                            setCheckListInvalid(false);
+                        }
+                        updateWhatsAppLink();
+                    });
+                }
+            });
 
             // Hide dropdown when clicking outside
             document.addEventListener('click', function(e) {
